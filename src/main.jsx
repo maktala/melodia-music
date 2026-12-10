@@ -11,6 +11,7 @@ export default function App() {
   const [accountMode, setAccountMode] = useState("Login");
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
+  const [authMessage, setAuthMessage] = useState("");
 const [selectedPlan, setSelectedPlan] = useState("");
   const [phone, setPhone] = useState("");
 const [paymentMethod, setPaymentMethod] = useState("MTN MoMo");

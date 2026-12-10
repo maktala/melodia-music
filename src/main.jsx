@@ -1,7 +1,13 @@
 import "./style.css";
 import { createClient } from "@supabase/supabase-js";
-import React, { useState } from "react";
+const supabaseUrl = "https://esxxwcerihqbqdhkzyvy.supabase.co";
+const supabaseKey = "sb_publishable_BOsKBsr9jwOhrEq7Qb0Jvg_gCOPCZse";
 
+const supabase = createClient(supabaseUrl, supabaseKey);
+import React, { useState } from "react";
+const supabaseUrl = "https://esxxwcerihqbqdhkzyvy.supabase.co";
+const supabaseKey = "sb_publishable_BOsKBsr9jwOhrEq7Qb0Jvg_gCOPCZse";
+const supabase = createClient(supabaseUrl, supabaseKey);
 export default function App() {
   const [playing, setPlaying] = useState(false);
   const [tab, setTab] = useState("Home");

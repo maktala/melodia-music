@@ -5,6 +5,8 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [tab, setTab] = useState("Home");
 const [selectedPlan, setSelectedPlan] = useState("");
+  const [phone, setPhone] = useState("");
+const [paymentMethod, setPaymentMethod] = useState("MTN MoMo");
   const songs = [
   {
     title: "Midnight Dreams",
@@ -88,7 +90,25 @@ const [selectedPlan, setSelectedPlan] = useState("");
             {selectedPlan && (
   <div className="plan">
     <h3>{selectedPlan} plan selected!</h3>
-    <p>Continue to payment to activate Melodia Premium.</p>
+    <p>Enter your mobile money details to continue.</p>
+
+<select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value)}>
+  <option>MTN MoMo</option>
+  <option>Airtel Money</option>
+</select>
+
+<input
+  type="tel"
+  placeholder="Enter your phone number"
+  value={phone}
+  onChange={e => setPhone(e.target.value)}
+/>
+
+<p>Amount: {selectedPlan === "Monthly" ? "UGX 10,000" : "UGX 100,000"}</p>
+
+<button disabled={!phone.trim()}>
+  Continue to payment
+</button>
     <button onClick={() => setSelectedPlan("")}>
       Cancel selection
     </button>

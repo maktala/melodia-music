@@ -4,7 +4,7 @@ import React, { useState } from "react";
 export default function App() {
   const [playing, setPlaying] = useState(false);
   const [tab, setTab] = useState("Home");
-
+const [selectedPlan, setSelectedPlan] = useState("");
   const songs = [
   {
     title: "Midnight Dreams",
@@ -74,13 +74,26 @@ export default function App() {
             <h3>Monthly plan</h3>
             <h2>UGX 10,000 / month</h2>
             <p>Ad-free listening and premium features.</p>
-            <button>Choose Monthly</button>
+            <button onClick={() => setSelectedPlan("Monthly")}>
+  Choose Monthly
+</button>
           </div>
           <div className="plan">
             <h3>Yearly plan</h3>
             <h2>UGX 100,000 / year</h2>
             <p>Premium access for a full year.</p>
-            <button>Choose Yearly</button>
+            <button onClick={() => setSelectedPlan("Yearly")}>
+  Choose Yearly
+</button>
+            {selectedPlan && (
+  <div className="plan">
+    <h3>{selectedPlan} plan selected!</h3>
+    <p>Continue to payment to activate Melodia Premium.</p>
+    <button onClick={() => setSelectedPlan("")}>
+      Cancel selection
+    </button>
+  </div>
+)}
           </div>
         </>}
       </main>

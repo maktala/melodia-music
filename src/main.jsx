@@ -4,6 +4,9 @@ import React, { useState } from "react";
 export default function App() {
   const [playing, setPlaying] = useState(false);
   const [tab, setTab] = useState("Home");
+  const [accountMode, setAccountMode] = useState("Login");
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
 const [selectedPlan, setSelectedPlan] = useState("");
   const [phone, setPhone] = useState("");
 const [paymentMethod, setPaymentMethod] = useState("MTN MoMo");

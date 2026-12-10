@@ -45,7 +45,7 @@ const [paymentMethod, setPaymentMethod] = useState("MTN MoMo");
 </header>
 
       <nav>
-        {["Home", "Explore", "Library", "Premium"].map(item => (
+        {["Home", "Explore", "Library", "Premium", "Account"].map(item => (
           <button key={item} onClick={() => setTab(item)}
             className={tab === item ? "active" : ""}>
             {item}
@@ -54,6 +54,37 @@ const [paymentMethod, setPaymentMethod] = useState("MTN MoMo");
       </nav>
 
       <main>
+        {tab === "Account" && (
+  <div className="plan">
+    <h2>{accountMode}</h2>
+
+    <button onClick={() => setAccountMode("Login")}>
+      Login
+    </button>
+
+    <button onClick={() => setAccountMode("Sign Up")}>
+      Sign Up
+    </button>
+
+    <input
+      type="email"
+      placeholder="Enter your email"
+      value={email}
+      onChange={e => setEmail(e.target.value)}
+    />
+
+    <input
+      type="password"
+      placeholder="Create a password"
+      value={password}
+      onChange={e => setPassword(e.target.value)}
+    />
+
+    <button disabled={!email.trim() || !password.trim()}>
+      {accountMode === "Login" ? "Login" : "Create Account"}
+    </button>
+  </div>
+)}
         {tab === "Home" && <>
           <h2>Your music. Your world.</h2>
           <p>Discover your next favourite sound.</p>

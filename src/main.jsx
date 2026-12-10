@@ -1,4 +1,5 @@
 import "./style.css";
+import { createClient } from "@supabase/supabase-js";
 import React, { useState } from "react";
 
 export default function App() {

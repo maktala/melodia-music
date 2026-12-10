@@ -35,9 +35,9 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>🎵 melodia
-          <audio controls preload="none" src={song.audio} />
-      </header>
+  <h1>🎵 Melodia</h1>
+  <button onClick={() => setTab("Premium")}>Go Premium</button>
+</header>
 
       <nav>
         {["Home", "Explore", "Library", "Premium"].map(item => (
@@ -59,9 +59,7 @@ export default function App() {
                 <div className="cover" style={{background: song.color}}>♫</div>
                 <h3>{song.title}</h3>
                 <p>{song.artist}</p>
-                <button onClick={() => setPlaying(!playing)}>
-                  {playing ? "Pause" : "Play"}
-                </button>
+                <audio controls preload="none" src={song.audio} />
               </div>
             ))}
           </div>

@@ -41,7 +41,21 @@ const [paymentMethod, setPaymentMethod] = useState("MTN MoMo");
     audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
   }
 ];
+  async function handleAuth() {
+    setAuthMessage("Please wait...");
 
+    const result = accountMode === "Login"
+      ? await supabase.auth.signInWithPassword({ email, password })
+      : await supabase.auth.signUp({ email, password });
+
+    if (result.error) {
+      setAuthMessage(result.error.message);
+    } else if (accountMode === "Sign Up") {
+      setAuthMessage("Account created! Check your email if confirmation is required.");
+    } else {
+      setAuthMessage("Login successful!");
+    }
+  }
   return (
     <div className="app">
       <header>

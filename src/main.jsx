@@ -6,17 +6,37 @@ export default function App() {
   const [tab, setTab] = useState("Home");
 
   const songs = [
-    { title: "Midnight Dreams", artist: "Melodia Artist", color: "#7545a8" },
-    { title: "Golden Moments", artist: "Melodia Artist", color: "#b36b45" },
-    { title: "Lost in Rhythm", artist: "Melodia Artist", color: "#326d86" },
-    { title: "Forever Young", artist: "Melodia Artist", color: "#9b4771" }
-  ];
+  {
+    title: "Midnight Dreams",
+    artist: "Melodia Artist",
+    color: "#7545a8",
+    audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+  },
+  {
+    title: "Golden Moments",
+    artist: "Melodia Artist",
+    color: "#b36b45",
+    audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+  },
+  {
+    title: "Lost in Rhythm",
+    artist: "Melodia Artist",
+    color: "#326d86",
+    audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+  },
+  {
+    title: "Forever Young",
+    artist: "Melodia Artist",
+    color: "#9b4771",
+    audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+  }
+];
 
   return (
     <div className="app">
       <header>
-        <h1>🎵 Melodia</h1>
-        <button onClick={() => setTab("Premium")}>Go Premium</button>
+        <h1>🎵 melodia
+          <audio controls preload="none" src={song.audio} />
       </header>
 
       <nav>
@@ -68,7 +88,7 @@ export default function App() {
       </main>
 
       <footer>
-        {playing ? "▶ Playing demo music interface" : "♫ Ready to play"}
+        ♫ Enjoy listening to Melodia
       </footer>
     </div>
   );

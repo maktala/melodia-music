@@ -98,7 +98,7 @@ const [paymentMethod, setPaymentMethod] = useState("MTN MoMo");
       value={password}
       onChange={e => setPassword(e.target.value)}
     />
-
+    <p>{authMessage}</p>
     <button
   onClick={handleAuth}
   disabled={!email.trim() || !password.trim()}

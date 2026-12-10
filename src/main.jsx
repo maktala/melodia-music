@@ -99,7 +99,10 @@ const [paymentMethod, setPaymentMethod] = useState("MTN MoMo");
       onChange={e => setPassword(e.target.value)}
     />
 
-    <button disabled={!email.trim() || !password.trim()}>
+    <button
+  onClick={handleAuth}
+  disabled={!email.trim() || !password.trim()}
+>
       {accountMode === "Login" ? "Login" : "Create Account"}
     </button>
   </div>
